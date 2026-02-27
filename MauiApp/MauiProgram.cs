@@ -27,6 +27,7 @@ namespace MauiApp
             builder.Services.AddTransient<TransactionsViewModel>();
 
             // Views
+            builder.Services.AddTransient<SplashPage>();
             builder.Services.AddTransient<AccountsPage>();
             builder.Services.AddTransient<TransactionsPage>();
 

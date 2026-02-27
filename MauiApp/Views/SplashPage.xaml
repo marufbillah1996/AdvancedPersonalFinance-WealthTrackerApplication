@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp.Views.SplashPage">
+
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="0.4,1">
+            <GradientStop Color="#0F0C29" Offset="0.0"/>
+            <GradientStop Color="#302B63" Offset="0.5"/>
+            <GradientStop Color="#24243E" Offset="1.0"/>
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <Grid RowDefinitions="*,Auto" Padding="28,56,28,44">
+
+        <!-- ══ Main scrollable content ══ -->
+        <ScrollView Grid.Row="0" VerticalScrollBarVisibility="Never">
+            <VerticalStackLayout Spacing="36" VerticalOptions="Center">
+
+                <!-- Logo + Title -->
+                <VerticalStackLayout x:Name="LogoContainer"
+                                     Spacing="18"
+                                     HorizontalOptions="Center"
+                                     Opacity="0">
+
+                    <!-- Glowing icon badge -->
+                    <Grid HorizontalOptions="Center">
+                        <!-- Outer glow ring -->
+                        <Border WidthRequest="108" HeightRequest="108"
+                                StrokeShape="RoundRectangle 32"
+                                Stroke="#6366F1"
+                                StrokeThickness="1.5"
+                                BackgroundColor="#20818CF8"
+                                HorizontalOptions="Center">
+                            <Label FontSize="54"
+                                   HorizontalTextAlignment="Center"
+                                   VerticalTextAlignment="Center">&#x1F4BC;</Label>
+                        </Border>
+                    </Grid>
+
+                    <Label Text="WealthTracker"
+                           FontSize="34" FontAttributes="Bold"
+                           TextColor="White"
+                           HorizontalTextAlignment="Center"
+                           CharacterSpacing="0.5"/>
+
+                    <Label Text="Smart finance, smarter life"
+                           FontSize="16"
+                           TextColor="#A5B4FC"
+                           HorizontalTextAlignment="Center"/>
+                </VerticalStackLayout>
+
+                <!-- Feature highlight cards -->
+                <VerticalStackLayout x:Name="FeaturesContainer"
+                                     Spacing="12"
+                                     Opacity="0">
+
+                    <!-- Feature 1 -->
+                    <Border x:Name="Feature1"
+                            Padding="16,14"
+                            StrokeShape="RoundRectangle 16"
+                            Stroke="#30818CF8"
+                            BackgroundColor="#18FFFFFF">
+                        <Grid ColumnDefinitions="46,*" ColumnSpacing="12">
+                            <Border WidthRequest="38" HeightRequest="38"
+                                    StrokeShape="RoundRectangle 12"
+                                    Stroke="Transparent"
+                                    BackgroundColor="#30818CF8"
+                                    VerticalOptions="Center">
+                                <Label FontSize="20"
+                                       HorizontalTextAlignment="Center"
+                                       VerticalTextAlignment="Center">&#x1F3E6;</Label>
+                            </Border>
+                            <VerticalStackLayout Grid.Column="1"
+                                                 VerticalOptions="Center"
+                                                 Spacing="3">
+                                <Label Text="Multi-Account Management"
+                                       FontSize="14" FontAttributes="Bold"
+                                       TextColor="White"/>
+                                <Label Text="Checking, Savings, Credit &amp; more"
+                                       FontSize="12" TextColor="#A5B4FC"/>
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Border>
+
+                    <!-- Feature 2 -->
+                    <Border x:Name="Feature2"
+                            Padding="16,14"
+                            StrokeShape="RoundRectangle 16"
+                            Stroke="#30818CF8"
+                            BackgroundColor="#18FFFFFF">
+                        <Grid ColumnDefinitions="46,*" ColumnSpacing="12">
+                            <Border WidthRequest="38" HeightRequest="38"
+                                    StrokeShape="RoundRectangle 12"
+                                    Stroke="Transparent"
+                                    BackgroundColor="#30818CF8"
+                                    VerticalOptions="Center">
+                                <Label FontSize="20"
+                                       HorizontalTextAlignment="Center"
+                                       VerticalTextAlignment="Center">&#x1F4CA;</Label>
+                            </Border>
+                            <VerticalStackLayout Grid.Column="1"
+                                                 VerticalOptions="Center"
+                                                 Spacing="3">
+                                <Label Text="Transaction Tracking"
+                                       FontSize="14" FontAttributes="Bold"
+                                       TextColor="White"/>
+                                <Label Text="Categorize income &amp; expenses instantly"
+                                       FontSize="12" TextColor="#A5B4FC"/>
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Border>
+
+                    <!-- Feature 3 -->
+                    <Border x:Name="Feature3"
+                            Padding="16,14"
+                            StrokeShape="RoundRectangle 16"
+                            Stroke="#30818CF8"
+                            BackgroundColor="#18FFFFFF">
+                        <Grid ColumnDefinitions="46,*" ColumnSpacing="12">
+                            <Border WidthRequest="38" HeightRequest="38"
+                                    StrokeShape="RoundRectangle 12"
+                                    Stroke="Transparent"
+                                    BackgroundColor="#30818CF8"
+                                    VerticalOptions="Center">
+                                <Label FontSize="20"
+                                       HorizontalTextAlignment="Center"
+                                       VerticalTextAlignment="Center">&#x1F512;</Label>
+                            </Border>
+                            <VerticalStackLayout Grid.Column="1"
+                                                 VerticalOptions="Center"
+                                                 Spacing="3">
+                                <Label Text="Secure &amp; Private"
+                                       FontSize="14" FontAttributes="Bold"
+                                       TextColor="White"/>
+                                <Label Text="Your data stays safely on your device"
+                                       FontSize="12" TextColor="#A5B4FC"/>
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Border>
+
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- ══ Bottom CTA ══ -->
+        <VerticalStackLayout Grid.Row="1"
+                             x:Name="ButtonContainer"
+                             Spacing="14"
+                             Opacity="0">
+
+            <Button x:Name="GetStartedButton"
+                    Text="Get Started  ›"
+                    FontAttributes="Bold"
+                    FontSize="17"
+                    TextColor="#4F46E5"
+                    BackgroundColor="White"
+                    CornerRadius="18"
+                    HeightRequest="58"
+                    Shadow="{OnPlatform Default={x:Null}}"
+                    Clicked="OnGetStartedClicked"/>
+
+            <Label Text="Free  ·  No account needed  ·  Works offline"
+                   FontSize="13"
+                   TextColor="#7C7FA3"
+                   HorizontalTextAlignment="Center"/>
+        </VerticalStackLayout>
+
+    </Grid>
+
+</ContentPage>
