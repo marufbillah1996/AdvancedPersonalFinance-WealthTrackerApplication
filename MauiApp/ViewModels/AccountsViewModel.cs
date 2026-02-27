@@ -28,7 +28,7 @@ public partial class AccountsViewModel : ObservableObject
 
     public decimal TotalBalance => Accounts.Sum(a => a.Balance);
     public int AccountCount => Accounts.Count;
-    public string TotalBalanceFormatted => TotalBalance.ToString("C2");
+    public string TotalBalanceFormatted => $"৳{TotalBalance:N2}";
     public string AccountSummary => $"{AccountCount} account(s) tracked";
 
     [RelayCommand]

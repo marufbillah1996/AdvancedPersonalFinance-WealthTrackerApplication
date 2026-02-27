@@ -14,7 +14,7 @@ public class Account
     public string AccountType { get; set; } = string.Empty; // e.g. Checking, Savings, Credit, Investment
 
     [MaxLength(10)]
-    public string Currency { get; set; } = "USD";
+    public string Currency { get; set; } = "BDT";
 
     public decimal Balance { get; set; }
 
@@ -27,5 +27,5 @@ public class Account
     public List<Transaction> Transactions { get; set; } = [];
 
     [Ignore]
-    public string BalanceFormatted => Balance.ToString("C2");
+    public string BalanceFormatted => $"৳{Balance:N2}";
 }

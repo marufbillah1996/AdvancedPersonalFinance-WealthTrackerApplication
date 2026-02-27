@@ -59,8 +59,8 @@ public partial class TransactionsViewModel : ObservableObject, IQueryAttributabl
 
     public decimal TotalIncome => Transactions.Where(t => t.Type == "Income").Sum(t => t.Amount);
     public decimal TotalExpense => Transactions.Where(t => t.Type == "Expense").Sum(t => t.Amount);
-    public string TotalIncomeFormatted => "+" + TotalIncome.ToString("C2");
-    public string TotalExpenseFormatted => "-" + TotalExpense.ToString("C2");
+    public string TotalIncomeFormatted => "+৳" + TotalIncome.ToString("N2");
+    public string TotalExpenseFormatted => "-৳" + TotalExpense.ToString("N2");
 
     [RelayCommand]
     private async Task LoadTransactionsAsync()
