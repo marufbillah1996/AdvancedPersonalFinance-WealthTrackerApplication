@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:MauiApp.ViewModels"
+             xmlns:models="clr-namespace:MauiApp.Models"
+             x:Class="MauiApp.Views.AccountsPage"
+             x:DataType="vm:AccountsViewModel"
+             Title="Accounts">
+
+    <Grid RowDefinitions="Auto,*" Padding="16" RowSpacing="12">
+
+        <!-- ── Add Account Form ── -->
+        <VerticalStackLayout Spacing="8">
+            <Label Text="Add New Account" FontAttributes="Bold" FontSize="18" />
+            <Entry Placeholder="Account name"
+                   Text="{Binding NewAccountName}" />
+            <Picker Title="Account Type"
+                    SelectedItem="{Binding NewAccountType}">
+                <Picker.ItemsSource>
+                    <x:Array Type="{x:Type x:String}">
+                        <x:String>Checking</x:String>
+                        <x:String>Savings</x:String>
+                        <x:String>Credit</x:String>
+                        <x:String>Investment</x:String>
+                        <x:String>Cash</x:String>
+                    </x:Array>
+                </Picker.ItemsSource>
+            </Picker>
+            <Button Text="Create Account"
+                    Command="{Binding AddAccountCommand}" />
+        </VerticalStackLayout>
+
+        <!-- ── Account List ── -->
+        <RefreshView Grid.Row="1"
+                     IsRefreshing="{Binding IsBusy}"
+                     Command="{Binding LoadAccountsCommand}">
+            <CollectionView ItemsSource="{Binding Accounts}"
+                            SelectionMode="None">
+                <CollectionView.EmptyView>
+                    <Label Text="No accounts yet. Create one above!"
+                           HorizontalTextAlignment="Center"
+                           VerticalOptions="Center"
+                           TextColor="Gray" />
+                </CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Account">
+                        <SwipeView>
+                            <SwipeView.RightItems>
+                                <SwipeItems>
+                                    <SwipeItem Text="Delete"
+                                               BackgroundColor="Red"
+                                               Command="{Binding Source={RelativeSource AncestorType={x:Type vm:AccountsViewModel}}, Path=DeleteAccountCommand}"
+                                               CommandParameter="{Binding .}" />
+                                </SwipeItems>
+                            </SwipeView.RightItems>
+                            <Frame Padding="12" Margin="0,4" CornerRadius="8">
+                                <Frame.GestureRecognizers>
+                                    <TapGestureRecognizer
+                                        Tapped="OnAccountTapped"
+                                        CommandParameter="{Binding .}" />
+                                </Frame.GestureRecognizers>
+                                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto">
+                                    <Label Text="{Binding Name}"
+                                           FontAttributes="Bold"
+                                           FontSize="16" />
+                                    <Label Grid.Column="1"
+                                           Text="{Binding Balance, StringFormat='{0:C2}'}"
+                                           FontAttributes="Bold"
+                                           FontSize="16"
+                                           HorizontalTextAlignment="End" />
+                                    <Label Grid.Row="1"
+                                           Text="{Binding AccountType}"
+                                           FontSize="13"
+                                           TextColor="Gray" />
+                                    <Label Grid.Row="1" Grid.Column="1"
+                                           Text="{Binding Currency}"
+                                           FontSize="13"
+                                           TextColor="Gray"
+                                           HorizontalTextAlignment="End" />
+                                </Grid>
+                            </Frame>
+                        </SwipeView>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+    </Grid>
+
+</ContentPage>
