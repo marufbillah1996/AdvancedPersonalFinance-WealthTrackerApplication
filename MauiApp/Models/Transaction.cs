@@ -25,4 +25,10 @@ public class Transaction
     public DateTime Date { get; set; } = DateTime.UtcNow;
 
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+
+    [Ignore]
+    public string AmountFormatted => (Type == "Income" ? "+" : "-") + Amount.ToString("C2");
+
+    [Ignore]
+    public string DateFormatted => Date.ToString("MMM dd, yyyy");
 }

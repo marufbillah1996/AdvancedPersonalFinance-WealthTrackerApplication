@@ -25,4 +25,7 @@ public class Account
 
     [Ignore]
     public List<Transaction> Transactions { get; set; } = [];
+
+    [Ignore]
+    public string BalanceFormatted => Balance.ToString("C2");
 }

@@ -41,4 +41,24 @@
     <SolidColorBrush x:Key="Gray600Brush" Color="{StaticResource Gray600}"/>
     <SolidColorBrush x:Key="Gray900Brush" Color="{StaticResource Gray900}"/>
     <SolidColorBrush x:Key="Gray950Brush" Color="{StaticResource Gray950}"/>
+
+    <!-- ── Finance App Theme ── -->
+    <Color x:Key="AppPrimary">#4F46E5</Color>
+    <Color x:Key="AppPrimaryGradEnd">#7C3AED</Color>
+    <Color x:Key="PrimaryLight">#EEF2FF</Color>
+
+    <Color x:Key="AppIncome">#10B981</Color>
+    <Color x:Key="IncomeLight">#D1FAE5</Color>
+
+    <Color x:Key="AppExpense">#EF4444</Color>
+    <Color x:Key="ExpenseLight">#FEE2E2</Color>
+
+    <Color x:Key="AppTransfer">#F59E0B</Color>
+    <Color x:Key="TransferLight">#FEF3C7</Color>
+
+    <Color x:Key="PageBg">#F3F4F6</Color>
+    <Color x:Key="CardBg">#FFFFFF</Color>
+    <Color x:Key="TextPrimary">#111827</Color>
+    <Color x:Key="TextSecondary">#6B7280</Color>
+    <Color x:Key="BorderColor">#E5E7EB</Color>
 </ResourceDictionary>

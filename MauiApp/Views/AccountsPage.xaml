@@ -5,85 +5,190 @@
              xmlns:models="clr-namespace:MauiApp.Models"
              x:Class="MauiApp.Views.AccountsPage"
              x:DataType="vm:AccountsViewModel"
-             Title="Accounts">
+             BackgroundColor="{StaticResource PageBg}"
+             Title="Finance Tracker">
 
-    <Grid RowDefinitions="Auto,*" Padding="16" RowSpacing="12">
+    <RefreshView IsRefreshing="{Binding IsBusy}"
+                 Command="{Binding LoadAccountsCommand}">
+        <CollectionView ItemsSource="{Binding Accounts}"
+                        SelectionMode="None">
 
-        <!-- ── Add Account Form ── -->
-        <VerticalStackLayout Spacing="8">
-            <Label Text="Add New Account" FontAttributes="Bold" FontSize="18" />
-            <Entry Placeholder="Account name"
-                   Text="{Binding NewAccountName}" />
-            <Picker Title="Account Type"
-                    SelectedItem="{Binding NewAccountType}">
-                <Picker.ItemsSource>
-                    <x:Array Type="{x:Type x:String}">
-                        <x:String>Checking</x:String>
-                        <x:String>Savings</x:String>
-                        <x:String>Credit</x:String>
-                        <x:String>Investment</x:String>
-                        <x:String>Cash</x:String>
-                    </x:Array>
-                </Picker.ItemsSource>
-            </Picker>
-            <Button Text="Create Account"
-                    Command="{Binding AddAccountCommand}" />
-        </VerticalStackLayout>
+            <!-- ══ Header: Hero card + Add-Account form ══ -->
+            <CollectionView.Header>
+                <VerticalStackLayout Spacing="0">
 
-        <!-- ── Account List ── -->
-        <RefreshView Grid.Row="1"
-                     IsRefreshing="{Binding IsBusy}"
-                     Command="{Binding LoadAccountsCommand}">
-            <CollectionView ItemsSource="{Binding Accounts}"
-                            SelectionMode="None">
-                <CollectionView.EmptyView>
-                    <Label Text="No accounts yet. Create one above!"
-                           HorizontalTextAlignment="Center"
-                           VerticalOptions="Center"
-                           TextColor="Gray" />
-                </CollectionView.EmptyView>
-                <CollectionView.ItemTemplate>
-                    <DataTemplate x:DataType="models:Account">
-                        <SwipeView>
-                            <SwipeView.RightItems>
-                                <SwipeItems>
-                                    <SwipeItem Text="Delete"
-                                               BackgroundColor="Red"
-                                               Command="{Binding Source={RelativeSource AncestorType={x:Type vm:AccountsViewModel}}, Path=DeleteAccountCommand}"
-                                               CommandParameter="{Binding .}" />
-                                </SwipeItems>
-                            </SwipeView.RightItems>
-                            <Frame Padding="12" Margin="0,4" CornerRadius="8">
-                                <Frame.GestureRecognizers>
-                                    <TapGestureRecognizer
-                                        Tapped="OnAccountTapped"
-                                        CommandParameter="{Binding .}" />
-                                </Frame.GestureRecognizers>
-                                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto">
+                    <!-- Hero / Net Worth Card -->
+                    <Border Margin="16,16,16,8" Padding="24,22"
+                            StrokeShape="RoundRectangle 18"
+                            Stroke="Transparent">
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                <GradientStop Color="#4F46E5" Offset="0.0"/>
+                                <GradientStop Color="#7C3AED" Offset="1.0"/>
+                            </LinearGradientBrush>
+                        </Border.Background>
+                        <Grid RowDefinitions="Auto,Auto,Auto" RowSpacing="6">
+                            <Label Text="&#x1F4BC;  Total Net Worth"
+                                   TextColor="#C4B5FD" FontSize="13"/>
+                            <Label Grid.Row="1"
+                                   Text="{Binding TotalBalanceFormatted}"
+                                   TextColor="White" FontSize="36"
+                                   FontAttributes="Bold"/>
+                            <Label Grid.Row="2"
+                                   Text="{Binding AccountSummary}"
+                                   TextColor="#C4B5FD" FontSize="12"/>
+                        </Grid>
+                    </Border>
+
+                    <!-- Add Account Form Card -->
+                    <Border Margin="16,8,16,8" Padding="16"
+                            BackgroundColor="{StaticResource CardBg}"
+                            StrokeShape="RoundRectangle 16"
+                            Stroke="{StaticResource BorderColor}">
+                        <Border.Shadow>
+                            <Shadow Brush="Black" Offset="0,2" Opacity="0.05" Radius="12"/>
+                        </Border.Shadow>
+                        <VerticalStackLayout Spacing="10">
+                            <Label Text="Add New Account"
+                                   FontAttributes="Bold" FontSize="16"
+                                   TextColor="{StaticResource TextPrimary}"/>
+                            <Border StrokeShape="RoundRectangle 10"
+                                    Stroke="{StaticResource BorderColor}"
+                                    Padding="12,4"
+                                    BackgroundColor="{StaticResource PageBg}">
+                                <Entry Placeholder="Account name"
+                                       Text="{Binding NewAccountName}"
+                                       BackgroundColor="Transparent"/>
+                            </Border>
+                            <Border StrokeShape="RoundRectangle 10"
+                                    Stroke="{StaticResource BorderColor}"
+                                    Padding="12,4"
+                                    BackgroundColor="{StaticResource PageBg}">
+                                <Picker Title="Select account type"
+                                        SelectedItem="{Binding NewAccountType}"
+                                        BackgroundColor="Transparent">
+                                    <Picker.ItemsSource>
+                                        <x:Array Type="{x:Type x:String}">
+                                            <x:String>Checking</x:String>
+                                            <x:String>Savings</x:String>
+                                            <x:String>Credit</x:String>
+                                            <x:String>Investment</x:String>
+                                            <x:String>Cash</x:String>
+                                        </x:Array>
+                                    </Picker.ItemsSource>
+                                </Picker>
+                            </Border>
+                            <Button Text="+ Create Account"
+                                    Command="{Binding AddAccountCommand}"
+                                    BackgroundColor="{StaticResource AppPrimary}"
+                                    TextColor="White"
+                                    CornerRadius="10"
+                                    HeightRequest="46"
+                                    FontAttributes="Bold"
+                                    FontSize="14"/>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- Section Label -->
+                    <Label Text="My Accounts"
+                           Margin="20,12,16,8"
+                           FontAttributes="Bold" FontSize="18"
+                           TextColor="{StaticResource TextPrimary}"/>
+                </VerticalStackLayout>
+            </CollectionView.Header>
+
+            <!-- ══ Empty State ══ -->
+            <CollectionView.EmptyView>
+                <VerticalStackLayout VerticalOptions="Center"
+                                     HorizontalOptions="Center"
+                                     Spacing="10" Padding="40">
+                    <Label FontSize="52" HorizontalTextAlignment="Center">&#x1F3E6;</Label>
+                    <Label Text="No accounts yet"
+                           FontSize="20" FontAttributes="Bold"
+                           TextColor="{StaticResource TextPrimary}"
+                           HorizontalTextAlignment="Center"/>
+                    <Label Text="Create your first account above to start tracking your finances."
+                           FontSize="14"
+                           TextColor="{StaticResource TextSecondary}"
+                           HorizontalTextAlignment="Center"/>
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+
+            <!-- ══ Account Item Template ══ -->
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Account">
+                    <SwipeView>
+                        <SwipeView.RightItems>
+                            <SwipeItems>
+                                <SwipeItem Text="Delete"
+                                           BackgroundColor="#EF4444"
+                                           Command="{Binding Source={RelativeSource AncestorType={x:Type vm:AccountsViewModel}}, Path=DeleteAccountCommand}"
+                                           CommandParameter="{Binding .}" />
+                            </SwipeItems>
+                        </SwipeView.RightItems>
+                        <Border Margin="16,0,16,10" Padding="16"
+                                BackgroundColor="{StaticResource CardBg}"
+                                StrokeShape="RoundRectangle 14"
+                                Stroke="{StaticResource BorderColor}">
+                            <Border.Shadow>
+                                <Shadow Brush="Black" Offset="0,2" Opacity="0.04" Radius="8"/>
+                            </Border.Shadow>
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnAccountTapped"
+                                                      CommandParameter="{Binding .}"/>
+                            </Border.GestureRecognizers>
+                            <Grid ColumnDefinitions="56,*,Auto" ColumnSpacing="12">
+
+                                <!-- Account Type Icon Badge -->
+                                <Border StrokeShape="RoundRectangle 12"
+                                        Stroke="Transparent"
+                                        BackgroundColor="{StaticResource PrimaryLight}"
+                                        WidthRequest="48" HeightRequest="48"
+                                        VerticalOptions="Center"
+                                        HorizontalOptions="Start">
+                                    <Label Text="{Binding AccountType, Converter={StaticResource AccountTypeToIconConverter}}"
+                                           FontSize="24"
+                                           HorizontalTextAlignment="Center"
+                                           VerticalTextAlignment="Center"/>
+                                </Border>
+
+                                <!-- Account Name and Type -->
+                                <VerticalStackLayout Grid.Column="1"
+                                                     VerticalOptions="Center" Spacing="4">
                                     <Label Text="{Binding Name}"
-                                           FontAttributes="Bold"
-                                           FontSize="16" />
-                                    <Label Grid.Column="1"
-                                           Text="{Binding Balance, StringFormat='{0:C2}'}"
-                                           FontAttributes="Bold"
-                                           FontSize="16"
-                                           HorizontalTextAlignment="End" />
-                                    <Label Grid.Row="1"
-                                           Text="{Binding AccountType}"
-                                           FontSize="13"
-                                           TextColor="Gray" />
-                                    <Label Grid.Row="1" Grid.Column="1"
-                                           Text="{Binding Currency}"
-                                           FontSize="13"
-                                           TextColor="Gray"
-                                           HorizontalTextAlignment="End" />
-                                </Grid>
-                            </Frame>
-                        </SwipeView>
-                    </DataTemplate>
-                </CollectionView.ItemTemplate>
-            </CollectionView>
-        </RefreshView>
-    </Grid>
+                                           FontAttributes="Bold" FontSize="15"
+                                           TextColor="{StaticResource TextPrimary}"
+                                           LineBreakMode="TailTruncation"/>
+                                    <Label Text="{Binding AccountType}"
+                                           FontSize="12"
+                                           TextColor="{StaticResource TextSecondary}"/>
+                                </VerticalStackLayout>
+
+                                <!-- Balance and Currency -->
+                                <VerticalStackLayout Grid.Column="2"
+                                                     VerticalOptions="Center"
+                                                     HorizontalOptions="End" Spacing="4">
+                                    <Label Text="{Binding BalanceFormatted}"
+                                           FontAttributes="Bold" FontSize="15"
+                                           TextColor="{StaticResource AppPrimary}"
+                                           HorizontalTextAlignment="End"/>
+                                    <Label Text="{Binding Currency}"
+                                           FontSize="12"
+                                           TextColor="{StaticResource TextSecondary}"
+                                           HorizontalTextAlignment="End"/>
+                                </VerticalStackLayout>
+
+                            </Grid>
+                        </Border>
+                    </SwipeView>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+            <CollectionView.Footer>
+                <BoxView HeightRequest="24" Color="Transparent"/>
+            </CollectionView.Footer>
+
+        </CollectionView>
+    </RefreshView>
 
 </ContentPage>

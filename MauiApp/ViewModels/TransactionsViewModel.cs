@@ -49,8 +49,18 @@ public partial class TransactionsViewModel : ObservableObject, IQueryAttributabl
             AccountId = Convert.ToInt32(id);
 
         if (query.TryGetValue("AccountName", out var name))
+        {
             AccountName = name?.ToString() ?? string.Empty;
+            OnPropertyChanged(nameof(PageTitle));
+        }
     }
+
+    public string PageTitle => $"Transactions – {AccountName}";
+
+    public decimal TotalIncome => Transactions.Where(t => t.Type == "Income").Sum(t => t.Amount);
+    public decimal TotalExpense => Transactions.Where(t => t.Type == "Expense").Sum(t => t.Amount);
+    public string TotalIncomeFormatted => "+" + TotalIncome.ToString("C2");
+    public string TotalExpenseFormatted => "-" + TotalExpense.ToString("C2");
 
     [RelayCommand]
     private async Task LoadTransactionsAsync()
@@ -67,6 +77,10 @@ public partial class TransactionsViewModel : ObservableObject, IQueryAttributabl
         finally
         {
             IsBusy = false;
+            OnPropertyChanged(nameof(TotalIncome));
+            OnPropertyChanged(nameof(TotalExpense));
+            OnPropertyChanged(nameof(TotalIncomeFormatted));
+            OnPropertyChanged(nameof(TotalExpenseFormatted));
         }
     }
 

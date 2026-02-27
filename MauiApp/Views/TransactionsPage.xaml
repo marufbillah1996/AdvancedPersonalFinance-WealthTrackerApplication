@@ -5,95 +5,214 @@
              xmlns:models="clr-namespace:MauiApp.Models"
              x:Class="MauiApp.Views.TransactionsPage"
              x:DataType="vm:TransactionsViewModel"
-             Title="{Binding AccountName, StringFormat='Transactions – {0}'}">
+             BackgroundColor="{StaticResource PageBg}"
+             Title="{Binding PageTitle}">
 
-    <Grid RowDefinitions="Auto,*" Padding="16" RowSpacing="12">
+    <RefreshView IsRefreshing="{Binding IsBusy}"
+                 Command="{Binding LoadTransactionsCommand}">
+        <CollectionView ItemsSource="{Binding Transactions}"
+                        SelectionMode="None">
 
-        <!-- ── Add Transaction Form ── -->
-        <VerticalStackLayout Spacing="8">
-            <Label Text="Add Transaction" FontAttributes="Bold" FontSize="18" />
-            <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
-                <Entry Placeholder="Amount"
-                       Keyboard="Numeric"
-                       Text="{Binding NewAmount}" />
-                <Picker Grid.Column="1"
-                        Title="Type"
-                        SelectedItem="{Binding NewType}">
-                    <Picker.ItemsSource>
-                        <x:Array Type="{x:Type x:String}">
-                            <x:String>Income</x:String>
-                            <x:String>Expense</x:String>
-                            <x:String>Transfer</x:String>
-                        </x:Array>
-                    </Picker.ItemsSource>
-                </Picker>
-            </Grid>
-            <Entry Placeholder="Category (e.g. Food, Salary)"
-                   Text="{Binding NewCategory}" />
-            <Entry Placeholder="Description (optional)"
-                   Text="{Binding NewDescription}" />
-            <DatePicker Date="{Binding NewDate}" />
-            <Button Text="Add Transaction"
-                    Command="{Binding AddTransactionCommand}" />
-        </VerticalStackLayout>
+            <!-- ══ Header: Summary chips + Add-Transaction form ══ -->
+            <CollectionView.Header>
+                <VerticalStackLayout Spacing="0">
 
-        <!-- ── Transaction List ── -->
-        <RefreshView Grid.Row="1"
-                     IsRefreshing="{Binding IsBusy}"
-                     Command="{Binding LoadTransactionsCommand}">
-            <CollectionView ItemsSource="{Binding Transactions}"
-                            SelectionMode="None">
-                <CollectionView.EmptyView>
-                    <Label Text="No transactions recorded yet."
-                           HorizontalTextAlignment="Center"
-                           VerticalOptions="Center"
-                           TextColor="Gray" />
-                </CollectionView.EmptyView>
-                <CollectionView.ItemTemplate>
-                    <DataTemplate x:DataType="models:Transaction">
-                        <SwipeView>
-                            <SwipeView.RightItems>
-                                <SwipeItems>
-                                    <SwipeItem Text="Delete"
-                                               BackgroundColor="Red"
-                                               Command="{Binding Source={RelativeSource AncestorType={x:Type vm:TransactionsViewModel}}, Path=DeleteTransactionCommand}"
-                                               CommandParameter="{Binding .}" />
-                                </SwipeItems>
-                            </SwipeView.RightItems>
-                            <Frame Padding="12" Margin="0,4" CornerRadius="8">
-                                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto">
+                    <!-- Income / Expense Summary Row -->
+                    <Grid ColumnDefinitions="*,*"
+                          Margin="16,16,16,8"
+                          ColumnSpacing="10">
+                        <Border Padding="14,14"
+                                BackgroundColor="{StaticResource IncomeLight}"
+                                StrokeShape="RoundRectangle 12"
+                                Stroke="Transparent">
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="&#x25B2;  Income"
+                                       TextColor="{StaticResource AppIncome}"
+                                       FontSize="12" FontAttributes="Bold"/>
+                                <Label Text="{Binding TotalIncomeFormatted}"
+                                       TextColor="{StaticResource AppIncome}"
+                                       FontSize="20" FontAttributes="Bold"/>
+                            </VerticalStackLayout>
+                        </Border>
+                        <Border Grid.Column="1"
+                                Padding="14,14"
+                                BackgroundColor="{StaticResource ExpenseLight}"
+                                StrokeShape="RoundRectangle 12"
+                                Stroke="Transparent">
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="&#x25BC;  Expense"
+                                       TextColor="{StaticResource AppExpense}"
+                                       FontSize="12" FontAttributes="Bold"/>
+                                <Label Text="{Binding TotalExpenseFormatted}"
+                                       TextColor="{StaticResource AppExpense}"
+                                       FontSize="20" FontAttributes="Bold"/>
+                            </VerticalStackLayout>
+                        </Border>
+                    </Grid>
+
+                    <!-- Add Transaction Form Card -->
+                    <Border Margin="16,8,16,8" Padding="16"
+                            BackgroundColor="{StaticResource CardBg}"
+                            StrokeShape="RoundRectangle 16"
+                            Stroke="{StaticResource BorderColor}">
+                        <Border.Shadow>
+                            <Shadow Brush="Black" Offset="0,2" Opacity="0.05" Radius="12"/>
+                        </Border.Shadow>
+                        <VerticalStackLayout Spacing="10">
+                            <Label Text="Add Transaction"
+                                   FontAttributes="Bold" FontSize="16"
+                                   TextColor="{StaticResource TextPrimary}"/>
+                            <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                                <Border StrokeShape="RoundRectangle 10"
+                                        Stroke="{StaticResource BorderColor}"
+                                        Padding="12,4"
+                                        BackgroundColor="{StaticResource PageBg}">
+                                    <Entry Placeholder="Amount"
+                                           Keyboard="Numeric"
+                                           Text="{Binding NewAmount}"
+                                           BackgroundColor="Transparent"/>
+                                </Border>
+                                <Border Grid.Column="1"
+                                        StrokeShape="RoundRectangle 10"
+                                        Stroke="{StaticResource BorderColor}"
+                                        Padding="12,4"
+                                        BackgroundColor="{StaticResource PageBg}">
+                                    <Picker Title="Type"
+                                            SelectedItem="{Binding NewType}"
+                                            BackgroundColor="Transparent">
+                                        <Picker.ItemsSource>
+                                            <x:Array Type="{x:Type x:String}">
+                                                <x:String>Income</x:String>
+                                                <x:String>Expense</x:String>
+                                                <x:String>Transfer</x:String>
+                                            </x:Array>
+                                        </Picker.ItemsSource>
+                                    </Picker>
+                                </Border>
+                            </Grid>
+                            <Border StrokeShape="RoundRectangle 10"
+                                    Stroke="{StaticResource BorderColor}"
+                                    Padding="12,4"
+                                    BackgroundColor="{StaticResource PageBg}">
+                                <Entry Placeholder="Category (e.g. Food, Salary)"
+                                       Text="{Binding NewCategory}"
+                                       BackgroundColor="Transparent"/>
+                            </Border>
+                            <Border StrokeShape="RoundRectangle 10"
+                                    Stroke="{StaticResource BorderColor}"
+                                    Padding="12,4"
+                                    BackgroundColor="{StaticResource PageBg}">
+                                <Entry Placeholder="Description (optional)"
+                                       Text="{Binding NewDescription}"
+                                       BackgroundColor="Transparent"/>
+                            </Border>
+                            <Border StrokeShape="RoundRectangle 10"
+                                    Stroke="{StaticResource BorderColor}"
+                                    Padding="12,4"
+                                    BackgroundColor="{StaticResource PageBg}">
+                                <DatePicker Date="{Binding NewDate}"
+                                            BackgroundColor="Transparent"/>
+                            </Border>
+                            <Button Text="+ Add Transaction"
+                                    Command="{Binding AddTransactionCommand}"
+                                    BackgroundColor="{StaticResource AppPrimary}"
+                                    TextColor="White"
+                                    CornerRadius="10"
+                                    HeightRequest="46"
+                                    FontAttributes="Bold"
+                                    FontSize="14"/>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- Section Label -->
+                    <Label Text="Recent Transactions"
+                           Margin="20,12,16,8"
+                           FontAttributes="Bold" FontSize="18"
+                           TextColor="{StaticResource TextPrimary}"/>
+                </VerticalStackLayout>
+            </CollectionView.Header>
+
+            <!-- ══ Empty State ══ -->
+            <CollectionView.EmptyView>
+                <VerticalStackLayout VerticalOptions="Center"
+                                     HorizontalOptions="Center"
+                                     Spacing="10" Padding="40">
+                    <Label FontSize="52" HorizontalTextAlignment="Center">&#x1F4CA;</Label>
+                    <Label Text="No transactions yet"
+                           FontSize="20" FontAttributes="Bold"
+                           TextColor="{StaticResource TextPrimary}"
+                           HorizontalTextAlignment="Center"/>
+                    <Label Text="Add your first transaction above to start tracking."
+                           FontSize="14"
+                           TextColor="{StaticResource TextSecondary}"
+                           HorizontalTextAlignment="Center"/>
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+
+            <!-- ══ Transaction Item Template ══ -->
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Transaction">
+                    <SwipeView>
+                        <SwipeView.RightItems>
+                            <SwipeItems>
+                                <SwipeItem Text="Delete"
+                                           BackgroundColor="#EF4444"
+                                           Command="{Binding Source={RelativeSource AncestorType={x:Type vm:TransactionsViewModel}}, Path=DeleteTransactionCommand}"
+                                           CommandParameter="{Binding .}" />
+                            </SwipeItems>
+                        </SwipeView.RightItems>
+                        <Border Margin="16,0,16,10"
+                                BackgroundColor="{StaticResource CardBg}"
+                                StrokeShape="RoundRectangle 14"
+                                Stroke="{StaticResource BorderColor}"
+                                Padding="0">
+                            <Border.Shadow>
+                                <Shadow Brush="Black" Offset="0,2" Opacity="0.04" Radius="8"/>
+                            </Border.Shadow>
+                            <Grid ColumnDefinitions="4,*">
+
+                                <!-- Colored Type Indicator Bar -->
+                                <BoxView Grid.Column="0"
+                                         Color="{Binding Type, Converter={StaticResource TypeToColorConverter}}"
+                                         HorizontalOptions="Fill"/>
+
+                                <!-- Transaction Content -->
+                                <Grid Grid.Column="1"
+                                      Padding="14,12"
+                                      ColumnDefinitions="*,Auto"
+                                      RowDefinitions="Auto,Auto"
+                                      RowSpacing="4">
                                     <Label Text="{Binding Category}"
-                                           FontAttributes="Bold"
-                                           FontSize="16" />
+                                           FontAttributes="Bold" FontSize="15"
+                                           TextColor="{StaticResource TextPrimary}"/>
                                     <Label Grid.Column="1"
-                                           FontAttributes="Bold"
-                                           FontSize="16"
-                                           HorizontalTextAlignment="End">
-                                        <Label.Text>
-                                            <MultiBinding StringFormat="{}{0}{1:C2}">
-                                                <Binding Path="Type"
-                                                         Converter="{StaticResource TypeToSignConverter}" />
-                                                <Binding Path="Amount" />
-                                            </MultiBinding>
-                                        </Label.Text>
-                                    </Label>
+                                           Text="{Binding AmountFormatted}"
+                                           FontAttributes="Bold" FontSize="15"
+                                           HorizontalTextAlignment="End"
+                                           TextColor="{Binding Type, Converter={StaticResource TypeToColorConverter}}"/>
                                     <Label Grid.Row="1"
                                            Text="{Binding Description}"
-                                           FontSize="13"
-                                           TextColor="Gray"
-                                           LineBreakMode="TailTruncation" />
+                                           FontSize="12"
+                                           TextColor="{StaticResource TextSecondary}"
+                                           LineBreakMode="TailTruncation"/>
                                     <Label Grid.Row="1" Grid.Column="1"
-                                           Text="{Binding Date, StringFormat='{0:MMM dd, yyyy}'}"
-                                           FontSize="13"
-                                           TextColor="Gray"
-                                           HorizontalTextAlignment="End" />
+                                           Text="{Binding DateFormatted}"
+                                           FontSize="12"
+                                           TextColor="{StaticResource TextSecondary}"
+                                           HorizontalTextAlignment="End"/>
                                 </Grid>
-                            </Frame>
-                        </SwipeView>
-                    </DataTemplate>
-                </CollectionView.ItemTemplate>
-            </CollectionView>
-        </RefreshView>
-    </Grid>
+
+                            </Grid>
+                        </Border>
+                    </SwipeView>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+            <CollectionView.Footer>
+                <BoxView HeightRequest="24" Color="Transparent"/>
+            </CollectionView.Footer>
+
+        </CollectionView>
+    </RefreshView>
 
 </ContentPage>

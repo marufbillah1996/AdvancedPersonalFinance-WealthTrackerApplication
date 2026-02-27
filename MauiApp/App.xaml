@@ -11,6 +11,8 @@
                 <ResourceDictionary Source="Resources/Styles/Styles.xaml" />
             </ResourceDictionary.MergedDictionaries>
             <converters:TypeToSignConverter x:Key="TypeToSignConverter" />
+            <converters:TypeToColorConverter x:Key="TypeToColorConverter" />
+            <converters:AccountTypeToIconConverter x:Key="AccountTypeToIconConverter" />
         </ResourceDictionary>
     </Application.Resources>
 </Application>

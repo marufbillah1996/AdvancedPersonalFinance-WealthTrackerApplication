@@ -26,6 +26,11 @@ public partial class AccountsViewModel : ObservableObject
         _databaseService = databaseService;
     }
 
+    public decimal TotalBalance => Accounts.Sum(a => a.Balance);
+    public int AccountCount => Accounts.Count;
+    public string TotalBalanceFormatted => TotalBalance.ToString("C2");
+    public string AccountSummary => $"{AccountCount} account(s) tracked";
+
     [RelayCommand]
     private async Task LoadAccountsAsync()
     {
@@ -41,6 +46,10 @@ public partial class AccountsViewModel : ObservableObject
         finally
         {
             IsBusy = false;
+            OnPropertyChanged(nameof(TotalBalance));
+            OnPropertyChanged(nameof(AccountCount));
+            OnPropertyChanged(nameof(TotalBalanceFormatted));
+            OnPropertyChanged(nameof(AccountSummary));
         }
     }
 
